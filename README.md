@@ -39,6 +39,7 @@ Atualmente resido em Brasília-DF, tenho 28 anos, sou formado em redes de comput
 ![Delta Lake](https://img.shields.io/badge/Delta_Lake-003366?style=flat&logoColor=white)
 ![Unity Catalog](https://img.shields.io/badge/Unity_Catalog-FF3621?style=flat&logo=databricks&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-316192?style=flat&logo=postgresql&logoColor=white)
+![pgvector](https://img.shields.io/badge/pgvector-336791?style=flat&logo=postgresql&logoColor=white)
 ![NumPy](https://img.shields.io/badge/NumPy-013243?style=flat&logo=numpy&logoColor=white)
 ![Matplotlib](https://img.shields.io/badge/Matplotlib-11557C?style=flat-square&logo=matplotlib&logoColor=white)
 ![Seaborn](https://img.shields.io/badge/Seaborn-9DCFE0?style=flat-square&logo=seaborn&logoColor=white)
@@ -49,6 +50,7 @@ Atualmente resido em Brasília-DF, tenho 28 anos, sou formado em redes de comput
 
 **IA & Orquestração de LLMs**
 
+![Ollama](https://img.shields.io/badge/Ollama-000000?style=flat&logo=ollama&logoColor=white)
 ![LangChain](https://img.shields.io/badge/LangGraph-1C3C3C?style=flat&logo=chainlink&logoColor=white)
 ![LiteLLM](https://img.shields.io/badge/LiteLLM-0A0A0A?style=flat)
 ![Dify](https://img.shields.io/badge/Dify-1C64F2?style=flat)
@@ -60,18 +62,41 @@ Atualmente resido em Brasília-DF, tenho 28 anos, sou formado em redes de comput
 
 ![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat&logo=docker&logoColor=white)
 ![Linux](https://img.shields.io/badge/Linux-FCC624?style=flat&logo=linux&logoColor=black)
+![Proxmox](https://img.shields.io/badge/Proxmox-E57000?style=flat&logo=proxmox&logoColor=white)
 ![Nginx](https://img.shields.io/badge/Nginx-009639?style=flat&logo=nginx&logoColor=white)
 ![Cloudflare](https://img.shields.io/badge/Cloudflare-F38020?style=flat&logo=cloudflare&logoColor=white)
 
 **Plataformas & APIs**
 
 ![Genesys Cloud](https://img.shields.io/badge/Genesys_Cloud-FF4F1F?style=flat&logo=genesys&logoColor=white)
+![Zulip](https://img.shields.io/badge/Zulip-52C27D?style=flat&logo=zulip&logoColor=white)
 ![REST API](https://img.shields.io/badge/REST_API-6DB33F?style=flat)
 ![OAuth2](https://img.shields.io/badge/OAuth2-EB5424?style=flat&logo=auth0&logoColor=white)
 
 ---
 
 ## 🚀 Projetos em Destaque
+
+### 🛡️ [Central de Chamados ChatOps — Sustentação & Forense Telecom](https://github.com/athosroque/central-chamados-chatops)
+> Plataforma orientada a eventos para triagem N2/N3, perícia multicanal Genesys Cloud, auditoria de SLA contratual e RAG/IA 100% local (Zero Egress), operando na sustentação da **Claro Empresas**.
+
+Transforma o **Zulip 12.3 self-hosted** em um cockpit operacional completo sustentado por 3 micro-serviços Python 3.12 (`cc-ingestao`, `cc-agente`, `cc-detector`), **PostgreSQL 17 + `pgvector` (HNSW)** com segregação Cold/Hot Data (`TOAST LZ4`), barramento interno `LISTEN/NOTIFY`, **Drawer UI** embutido via micro-servidor HTTP nativo e **Ollama local** em CPU (`qwen2.5:3b-instruct` + `nomic-embed-text`). Automatiza a ingestão em tempo real via SSE/REST, detecta ramais WebRTC duplicados, aponta divergências periciais entre matrícula do chamado e operador real da interação, reconstrói a linha do tempo de desconexões (SIP/Q.850, Voz, WhatsApp, WebChat e Callback) e audita SLA duplo (Meta Média vs. Prazo Máximo com pausas contratuais).
+
+A arquitetura adota o princípio **Python-First Fast-Path (`< 0,5s`, zero LLM)**: diagnósticos determinísticos, perícia de telecom, 5 portões de *Reset Safety* (protegendo supervisores de resets acidentais) e detecção de incidentes rodam em Python puro, substituindo *tool-calling* ReAct lento em CPU por inferência local em turno único somente onde síntese semântica e RAG multi-fonte agregam valor — incluindo o fluxo `@aprender`, que converte feedback humano em artigos de KB, embeddings e datasets **DPO/SFT**.
+
+Segurança Zero Trust e engenharia de produção de ponta a ponta: **Zero Ingress** (Cloudflare Tunnel), **Zero Egress** (Squid Allowlist + `trust_env=False` no Ollama), redação LGPD/PII pré-LLM, contêineres non-root `read-only` (UID `10001`), **22 ADRs**, **15 tabelas / 3 views / 17 migrações SQL** (com scripts explícitos de rollback), **81.551 linhas Python** e **900 testes automatizados** executados 100% offline (`--network none --read-only`).
+
+📖 [Arquitetura](https://github.com/athosroque/central-chamados-chatops/blob/main/docs/ARQUITETURA.md) · [Engenharia & Lógica](https://github.com/athosroque/central-chamados-chatops/blob/main/docs/ENGENHARIA_E_LOGICA.md) · [Segurança & LGPD](https://github.com/athosroque/central-chamados-chatops/blob/main/docs/SEGURANCA_E_PRIVACIDADE.md) · [22 ADRs](https://github.com/athosroque/central-chamados-chatops/blob/main/docs/adr/README.md)
+
+![Python](https://img.shields.io/badge/Python_3.12-3776AB?style=flat-square&logo=python&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL_17_+_pgvector-316192?style=flat-square&logo=postgresql&logoColor=white)
+![Ollama](https://img.shields.io/badge/Ollama_Local_AI-000000?style=flat-square&logo=ollama&logoColor=white)
+![Zulip](https://img.shields.io/badge/Zulip_ChatOps-52C27D?style=flat-square&logo=zulip&logoColor=white)
+![Genesys Cloud](https://img.shields.io/badge/Genesys_Cloud_API-FF4F1F?style=flat-square&logo=genesys&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker_Hardened-2496ED?style=flat-square&logo=docker&logoColor=white)
+![Cloudflare](https://img.shields.io/badge/Cloudflare_Tunnel-F38020?style=flat-square&logo=cloudflare&logoColor=white)
+
+---
 
 ### 📋 [Scraper CEBRASPE](https://github.com/athosroque/scraper-cebraspe)
 > Liga cada item de um edital de concurso às questões que a banca realmente cobrou, e mede quanto de uma prova cada assunto representa.
@@ -124,8 +149,8 @@ Uma aplicação full-stack construída com **FastAPI + Vue 3 + Docker**, projeta
 ![Genesys Cloud API](https://img.shields.io/badge/Genesys_Cloud_API-FF4F1F?style=flat-square&logo=genesys&logoColor=white)
 ![OAuth2](https://img.shields.io/badge/OAuth2-EB5424?style=flat-square&logo=auth0&logoColor=white)
 
-
 ---
+
 ### 🤖 [Pipeline de agentes Dify](https://github.com/athosroque/hub-seo)
 > DAG fixo de agentes LLM para gerar conteúdo SEO — da descoberta ao publish, com gate humano.
 
@@ -139,6 +164,7 @@ Workflow Dify (`mode: workflow`) orquestra **descoberta → especificação → 
 ![Astro](https://img.shields.io/badge/Astro-BC52EE?style=flat-square&logo=astro&logoColor=white)
 
 ---
+
 ### 🛒 [Análise de Vendas E-commerce](https://github.com/athosroque/Analise-de-Vendas-E-commerce)
 > Análise exploratória de dados (EDA) aprofundada para identificar padrões de comportamento do consumidor, sazonalidade e oportunidades de expansão logística.
 
