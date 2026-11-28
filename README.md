@@ -77,14 +77,15 @@ Atualmente resido em Brasília-DF, tenho 28 anos, sou formado em redes de comput
 
 ## 🚀 Projetos em Destaque
 
-### 🛡️ [Central de Chamados ChatOps — Sustentação & Forense Telecom](https://github.com/athosroque/central-chamados-chatops)
-> Plataforma orientada a eventos para triagem N2/N3, perícia multicanal Genesys Cloud, auditoria de SLA contratual e RAG/IA 100% local (Zero Egress), operando na sustentação da **Claro Empresas**.
+### ### 🛡️ [Central de Chamados ChatOps — Sustentação & Forense Telecom](#)
 
-Transforma o **Zulip 12.3 self-hosted** em um cockpit operacional completo sustentado por 3 micro-serviços Python 3.12 (`cc-ingestao`, `cc-agente`, `cc-detector`), **PostgreSQL 17 + `pgvector` (HNSW)** com segregação Cold/Hot Data (`TOAST LZ4`), barramento interno `LISTEN/NOTIFY`, **Drawer UI** embutido via micro-servidor HTTP nativo e **Ollama local** em CPU (`qwen2.5:3b-instruct` + `nomic-embed-text`). Automatiza a ingestão em tempo real via SSE/REST, detecta ramais WebRTC duplicados, aponta divergências periciais entre matrícula do chamado e operador real da interação, reconstrói a linha do tempo de desconexões (SIP/Q.850, Voz, WhatsApp, WebChat e Callback) e audita SLA duplo (Meta Média vs. Prazo Máximo com pausas contratuais).
+> Sistema orientado a eventos para triagem N2/N3, perícia multicanal na Genesys Cloud, controle de SLA contratual e RAG 100% local (Zero Egress), em operação na sustentação da **Claro Empresas**.
 
-A arquitetura adota o princípio **Python-First Fast-Path (`< 0,5s`, zero LLM)**: diagnósticos determinísticos, perícia de telecom, 5 portões de *Reset Safety* (protegendo supervisores de resets acidentais) e detecção de incidentes rodam em Python puro, substituindo *tool-calling* ReAct lento em CPU por inferência local em turno único somente onde síntese semântica e RAG multi-fonte agregam valor — incluindo o fluxo `@aprender`, que converte feedback humano em artigos de KB, embeddings e datasets **DPO/SFT**.
+Centraliza chamados do ITSM (Sentinel v2) no **Zulip 12.3 self-hosted** por meio de 3 serviços Python 3.12 (`cc-ingestao`, `cc-agente`, `cc-detector`), **PostgreSQL 17 + pgvector (HNSW)** e **Ollama local em CPU** (`qwen2.5:3b-instruct` + `nomic-embed-text`).
 
-Segurança Zero Trust e engenharia de produção de ponta a ponta: **Zero Ingress** (Cloudflare Tunnel), **Zero Egress** (Squid Allowlist + `trust_env=False` no Ollama), redação LGPD/PII pré-LLM, contêineres non-root `read-only` (UID `10001`), **22 ADRs**, **15 tabelas / 3 views / 17 migrações SQL** (com scripts explícitos de rollback), **81.551 linhas Python** e **900 testes automatizados** executados 100% offline (`--network none --read-only`).
+* **Perícia e Operação (`< 0,5s`, zero LLM):** ingestão em tempo real via SSE/REST, reconstrução determinística de desconexões (SIP/Q.850, Voz, WebRTC, WhatsApp, WebChat e Callback), detecção de ramais duplicados, auditoria de SLA duplo com pausas contratuais, classificação em 3 dimensões (`LISTEN/NOTIFY` + Drawer UI embutido) e 6 travas de *Reset Safety* para evitar resets destrutivos em supervisores.
+* **IA Local e RAG Multi-Fonte:** arquitetura *Python-First* que elimina *tool-calling* ReAct lento em CPU. O LLM roda em turno único apenas no comando `@diag analisar`, cruzando dossiê do chamado com busca vetorial em chamados resolvidos, FAQs e base `@aprender` (que gera artigos de KB, embeddings e datasets DPO/SFT).
+* **Segurança e Engenharia:** Zero Ingress (Proxmox DROP + Cloudflare Tunnel), Zero Egress para IA (rede interna isolada + Squid Allowlist + `trust_env=False`), redação LGPD/PII pré-LLM, RBAC por coluna com `SECURITY DEFINER`, segregação Cold/Hot Data (`TOAST LZ4`) e contêineres *non-root read-only* (`UID 10001`).
 
 📖 [Arquitetura](https://github.com/athosroque/central-chamados-chatops/blob/main/docs/ARQUITETURA.md) · [Engenharia & Lógica](https://github.com/athosroque/central-chamados-chatops/blob/main/docs/ENGENHARIA_E_LOGICA.md) · [Segurança & LGPD](https://github.com/athosroque/central-chamados-chatops/blob/main/docs/SEGURANCA_E_PRIVACIDADE.md) · [22 ADRs](https://github.com/athosroque/central-chamados-chatops/blob/main/docs/adr/README.md)
 
