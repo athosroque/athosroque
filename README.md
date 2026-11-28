@@ -77,7 +77,7 @@ Atualmente resido em Brasília-DF, tenho 28 anos, sou formado em redes de comput
 
 ## 🚀 Projetos em Destaque
 
-### ### 🛡️ [Central de Chamados ChatOps — Sustentação & Forense Telecom](#)
+### 🛡️ [Central de Chamados ChatOps — Sustentação & Forense Telecom](#)
 
 > Sistema orientado a eventos para triagem N2/N3, perícia multicanal na Genesys Cloud, controle de SLA contratual e RAG 100% local (Zero Egress), em operação na sustentação da **Claro Empresas**.
 
@@ -102,21 +102,25 @@ Centraliza chamados do ITSM (Sentinel v2) no **Zulip 12.3 self-hosted** por meio
 ### 📋 [Scraper CEBRASPE](https://github.com/athosroque/scraper-cebraspe)
 > Liga cada item de um edital de concurso às questões que a banca realmente cobrou, e mede quanto de uma prova cada assunto representa.
 
-Pipeline batch de ponta a ponta que coleta editais, provas e gabaritos do CEBRASPE, extrai o conteúdo programático com LLM sob revisão humana e organiza tudo numa **árvore mestre de assuntos** — 44 matérias, 699 assuntos e 2.048 subassuntos, um conceito por nó. Item de edital e questão apontam para a árvore numa relação N:N, e é dessa ligação que saem as estatísticas de incidência, calculadas em dois níveis (prova → concurso) para que um caderno compartilhado entre cargos não conte duas vezes.
+Pipeline batch em Python e PostgreSQL (*star schema*) que coleta editais, provas e gabaritos do CEBRASPE, organiza o conteúdo em uma árvore mestre de **44 matérias, 694 assuntos e 2.040 subassuntos** (um conceito por nó) e expõe o banco de questões via API FastAPI e frontend em **Next.js 15 / TypeScript**. Itens de edital e questões apontam para a árvore em relação N:N; a incidência é calculada em dois níveis (`prova → concurso`) para que cadernos básicos compartilhados entre cargos não contem em duplicidade.
 
-A separação de responsabilidades é a decisão central: o modelo de linguagem só entra onde o julgamento é inevitável — ler a lista de conteúdos de um edital, sugerir onde uma questão se encaixa — e **sempre sob portão humano**. Ler a prova, separar as questões, casar o gabarito e calcular a incidência é determinístico, por regra. Resultado: **3.410 questões classificadas com US$ 0,39 de inferência acumulada**.
+Leitura de PDFs, separação de questões, casamento de gabaritos e cálculo de incidência são determinísticos, sem uso de LLM. O modelo entra apenas na extração de editais, propostas de curadoria e classificação em lista fechada, passando por portões (**P3/P7/P9**) regidos por política declarativa versionada (com *backtest* histórico, segundo modelo juiz com *reasoning* em fusões e disjuntor de erro). Casos fora da política exigem revisão humana. Total acumulado: **3.410 questões** extraídas com **US$ 0,39** de inferência.
 
-Governança e documentação são parte do produto: **45 ADRs** com contexto, alternativas descartadas e consequências; **97 páginas** de documentação, com as páginas técnicas **geradas do próprio código** e um teste que recusa o commit se divergirem; **1.906 testes** agrupados por etapa do pipeline; orquestração em **Dagster** com *asset checks*; e um invariante de regressão que bloqueia qualquer carga que altere o piloto já aprovado.
+Orquestração em **Apache Airflow** (DAG gerada a partir do registro do pipeline) com invariante de regressão (**K22–K24**) que bloqueia cargas que alterem o piloto aprovado. O repositório mantém **49 ADRs**, **107 páginas** no MkDocs (parte técnica gerada do código e travada por `mkdocs build --strict` e teste) e **2.055 testes** Python agrupados por etapa, além de **36 testes** no frontend React.
 
-📖 [Documentação completa](https://athosroque.github.io/scraper-cebraspe/) · [Visão executiva em PDF](https://athosroque.github.io/scraper-cebraspe/executivo/scraper-cebraspe-executivo.pdf)
+🌐 [Site de questões](https://questoes.projetoathos.com.br) · 📖 [Documentação completa](https://athosroque.github.io/scraper-cebraspe/) · [Visão executiva em PDF](https://athosroque.github.io/scraper-cebraspe/executivo/scraper-cebraspe-executivo.pdf)
 
 ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-316192?style=flat-square&logo=postgresql&logoColor=white)
+![Apache Airflow](https://img.shields.io/badge/Apache_Airflow-017CEE?style=flat-square&logo=apacheairflow&logoColor=white)
 ![Playwright](https://img.shields.io/badge/Playwright-2EAD33?style=flat-square&logo=playwright&logoColor=white)
-![Dagster](https://img.shields.io/badge/Dagster-4F43DD?style=flat-square&logo=dagster&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)
 ![Pydantic](https://img.shields.io/badge/Pydantic-E92063?style=flat-square&logo=pydantic&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)
+![Next.js](https://img.shields.io/badge/Next.js-000000?style=flat-square&logo=nextdotjs&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
 ![Langfuse](https://img.shields.io/badge/Langfuse-000000?style=flat-square)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
 ![MkDocs](https://img.shields.io/badge/MkDocs_Material-526CFE?style=flat-square&logo=materialformkdocs&logoColor=white)
 
 ---
