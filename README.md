@@ -3,7 +3,7 @@
 
 # Athos Roque
 
-### Engenheiro de Dados & Automação · ML · BI · Python
+### Engenheiro de Dados & Automação.
 
 *Machine Learning, LLMs e Business Intelligence*
 
