@@ -77,7 +77,7 @@ Atualmente resido em Brasília-DF, tenho 28 anos, sou formado em redes de comput
 
 ## 🚀 Projetos em Destaque
 
-### 🛡️ [Central de Chamados ChatOps — Sustentação & Forense Telecom](#)
+### 🛡️ [Central de Chamados ChatOps — Sustentação & Forense Telecom](https://github.com/athosroque/central-chamados-chatops)
 
 > Sistema orientado a eventos para triagem N2/N3, perícia multicanal na Genesys Cloud, controle de SLA contratual e RAG 100% local (Zero Egress), em operação na sustentação da **Claro Empresas**.
 
