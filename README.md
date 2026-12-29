@@ -77,6 +77,30 @@ Atualmente resido em Brasília-DF, tenho 28 anos, sou formado em redes de comput
 
 ## 🚀 Projetos em Destaque
 
+### 🧭 [Team Flow Cockpit — Plugin Multi-Bot & Observabilidade para Orca](https://github.com/athosroque/team-flow-cockpit)
+
+> Cockpit em tempo real (somente leitura) publicado no diretório comunitário do **Orca** para orquestração visual de frotas multi-bot, workers vivos, gates humanos (`Needs you`) e auditoria de entregas em Windows, macOS e Linux.
+
+<p align="center">
+  <a href="https://athosroque.github.io/team-flow-cockpit/">
+    <img src="https://raw.githubusercontent.com/athosroque/team-flow-cockpit/master/assets/demo-pipeline.gif" alt="Team Flow Cockpit — demonstração da esteira e bots em tempo real (dados fictícios)" width="100%" />
+  </a>
+</p>
+
+* **Orquestração, Modo Foco & Esteira em Tempo Real:** topbar em linha única com chips de ambiente (`Local` / `SSH`) e telemetria de RAM/CPU, **Modo Foco Cirúrgico** (switch discreto, linha compacta para ociosos com item e gaveta recolhível com avatar stack), gavetas `Filtros` e `Esteira` (`Ativos`, `Backlog`, `Finalizados` em `Lista`, `Kanban` e `Atividade`), múltiplos handoffs por bot com acordeão recolhível e checklist vivo de tarefas (`todowrite` / `update_steps`).
+* **Drawer Interativo, DAG, Gantt & Custo:** grafo **DAG vertical** interativo em SVG puro, **Gantt multi-ondas**, **Inspetor sob demanda**, **Auditoria Bento** com leitores clicáveis e fidelidade de **Tokens & Custo** (`Base + Δ` rodada a rodada, separando custo real OpenCode de estimativa/tokens Antigravity com Home isolada).
+* **Segurança, Privacidade & Engenharia Cross-OS:** reconciliação DOM sem piscar sob CSP estrita (`default-src 'none'; connect-src 'none'`), zero telemetria, servidores pareados estritamente *opt-in*, subprocessos via `execFile` (`shell: false`), suíte de testes e auditoria visual automatizada com **Playwright** em CI como gate de PR.
+
+🧩 [Instalar no Orca](https://orca.dev/plugins/athosroque.team-flow-cockpit?catalog=community) · 🌐 [Landing Page](https://athosroque.github.io/team-flow-cockpit/) · 📦 [Repositório](https://github.com/athosroque/team-flow-cockpit)
+
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
+![Orca Plugin API](https://img.shields.io/badge/Orca_Plugin_API-18181B?style=flat-square)
+![Playwright](https://img.shields.io/badge/Playwright-2EAD33?style=flat-square&logo=playwright&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white)
+![esbuild](https://img.shields.io/badge/esbuild-FFCF00?style=flat-square&logo=esbuild&logoColor=black)
+
+---
+
 ### 🛡️ [Central de Chamados ChatOps — Sustentação & Forense Telecom](https://github.com/athosroque/central-chamados-chatops)
 
 > Sistema orientado a eventos para triagem N2/N3, perícia multicanal na Genesys Cloud, controle de SLA contratual e RAG 100% local (Zero Egress), em operação na sustentação da **Claro Empresas**.
