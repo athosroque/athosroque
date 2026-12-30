@@ -83,7 +83,7 @@ Atualmente resido em Brasília-DF, tenho 28 anos, sou formado em redes de comput
 
 <p align="center">
   <a href="https://athosroque.github.io/team-flow-cockpit/">
-    <img src="https://raw.githubusercontent.com/athosroque/team-flow-cockpit/master/assets/demo-pipeline.gif" alt="Team Flow Cockpit — demonstração da esteira e bots em tempo real (dados fictícios)" width="100%" />
+    <img src="https://raw.githubusercontent.com/athosroque/team-flow-cockpit/master/assets/demo-showcase.gif" alt="Team Flow Cockpit — demonstração fluida em close-up: Esteira em Lista/Kanban, Drawer com DAG/Gantt e Modo Foco, com cursor e zoom (dados fictícios)" width="100%" />
   </a>
 </p>
 
@@ -91,7 +91,9 @@ Atualmente resido em Brasília-DF, tenho 28 anos, sou formado em redes de comput
 * **Drawer Interativo, DAG, Gantt & Custo:** grafo **DAG vertical** interativo em SVG puro, **Gantt multi-ondas**, **Inspetor sob demanda**, **Auditoria Bento** com leitores clicáveis e fidelidade de **Tokens & Custo** (`Base + Δ` rodada a rodada, separando custo real OpenCode de estimativa/tokens Antigravity com Home isolada).
 * **Segurança, Privacidade & Engenharia Cross-OS:** reconciliação DOM sem piscar sob CSP estrita (`default-src 'none'; connect-src 'none'`), zero telemetria, servidores pareados estritamente *opt-in*, subprocessos via `execFile` (`shell: false`), suíte de testes e auditoria visual automatizada com **Playwright** em CI como gate de PR.
 
-🧩 [Instalar no Orca](https://orca.dev/plugins/athosroque.team-flow-cockpit?catalog=community) · 🌐 [Landing Page](https://athosroque.github.io/team-flow-cockpit/) · 📦 [Repositório](https://github.com/athosroque/team-flow-cockpit)
+🎬 Assista às **6 demos em 30fps Full HD+** na Landing Page.
+
+🧩 [Instalar no Orca](https://orca.dev/plugins/athosroque.team-flow-cockpit?catalog=community) · 🌐 [Landing Page](https://athosroque.github.io/team-flow-cockpit/) · 📦 [Repositório](https://github.com/athosroque/team-flow-cockpit) · 🤝 [Guia de Contribuição](https://github.com/athosroque/team-flow-cockpit/blob/master/.github/CONTRIBUTING.md)
 
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
 ![Orca Plugin API](https://img.shields.io/badge/Orca_Plugin_API-18181B?style=flat-square)
